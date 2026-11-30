@@ -1,0 +1,25 @@
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+Console.InputEncoding = System.Text.Encoding.UTF8;
+
+Console.Write("Введіть висоту трикутника: ");
+
+if (!int.TryParse(Console.ReadLine(), out int n) || n < 1)
+{
+    Console.WriteLine("Помилка: потрібно ввести додатне ціле число.");
+    return;
+}
+
+int w = n.ToString().Length;
+
+for (int i = 1; i <= n; i++)
+{
+    int indent = (n - i) * (w + 1) / 2;
+    Console.Write(new string(' ', indent));
+
+    for (int j = 0; j < i; j++)
+    {
+        Console.Write(i.ToString().PadLeft(w));
+        if (j < i - 1) Console.Write(" ");
+    }
+    Console.WriteLine();
+}
