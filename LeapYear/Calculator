@@ -1,0 +1,43 @@
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+Console.InputEncoding = System.Text.Encoding.UTF8;
+
+Console.Write("Введіть вираз (через пробіли): ");
+string[] tokens = Console.ReadLine()!.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+var nums = new List<double> { double.Parse(tokens[0]) };
+var ops = new List<string>();
+
+for (int i = 1; i < tokens.Length; i += 2)
+{
+    ops.Add(tokens[i]);
+    nums.Add(double.Parse(tokens[i + 1]));
+}
+
+// Прохід 1: множення і ділення
+int k = 0;
+while (k < ops.Count)
+{
+    if (ops[k] == "*" || ops[k] == "/")
+    {
+        if (ops[k] == "/" && nums[k + 1] == 0)
+        {
+            Console.WriteLine("Помилка: ділення на нуль");
+            return;
+        }
+
+        nums[k] = ops[k] == "*" ? nums[k] * nums[k + 1] : nums[k] / nums[k + 1];
+        nums.RemoveAt(k + 1);
+        ops.RemoveAt(k);
+    }
+    else
+    {
+        k++;
+    }
+}
+
+// Прохід 2: додавання і віднімання
+double result = nums[0];
+for (int i = 0; i < ops.Count; i++)
+    result = ops[i] == "+" ? result + nums[i + 1] : result - nums[i + 1];
+
+Console.WriteLine($"Відповідь: {result}");
